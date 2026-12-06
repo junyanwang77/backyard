@@ -315,6 +315,47 @@ h1 {
   font-size: var(--text-small);
 }
 
+@media (max-width: 480px) {
+  .intro {
+    --intro-inline-padding: max(1rem, 4vw);
+    --garden-art-width: clamp(88px, 26.5vw, 110px);
+    --garden-art-top: 1.3125rem;
+    --garden-art-end: 1.625rem;
+    position: relative;
+    display: block;
+    padding-inline: var(--intro-inline-padding);
+  }
+
+  .intro-copy { display: flow-root; }
+
+  .intro-copy::before {
+    content: '';
+    float: right;
+    /* Reserve space for the artwork inside the SVG's transparent margins. */
+    width: calc(var(--garden-art-width) * 0.85 + var(--garden-art-end) - var(--intro-inline-padding));
+    height: calc(var(--garden-art-width) * 318 / 440 + var(--garden-art-top) - 1.125rem);
+  }
+
+  .intro .eyebrow { margin-block-start: 0.75rem; }
+  .intro h1 { margin-block: clamp(1.125rem, 4.8vw, 1.5rem) 0.375rem; }
+
+  .garden-art {
+    position: absolute;
+    inset-block-start: var(--garden-art-top);
+    inset-inline-end: var(--garden-art-end);
+    width: var(--garden-art-width);
+    max-width: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .intro {
+    --garden-art-width: clamp(76px, 22vw, 82px);
+    --garden-art-top: 0.875rem;
+    --garden-art-end: 1.1875rem;
+  }
+}
+
 @media (min-width: 44rem) {
   .intro {
     display: grid;
