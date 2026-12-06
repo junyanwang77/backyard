@@ -1,0 +1,102 @@
+name: Deploy Backyard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate site files
+        run: |
+          python3 - <<'PY'
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          site = Path('site')
+          index = site / 'index.html'
+          blocked_names = {
+              'readme.md', 'agents.md', 'docs', 'cname', 'cache', '__pycache__',
+              'node_modules', 'test-results', 'playwright-report', 'screenshots',
+              'tmp', 'temp', 'credentials', 'credentials.json', 'thumbs.db',
+          }
+          sensitive_content = re.compile(
+              rb'-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:gh[pousr]_|github_pat_)\w{20,}'
+              rb'|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b'
+              rb'|\b(?:api[_-]?key|password|client[_-]?secret)\s*[=:]\s*[\x22\x27][^\x22\x27]+'
+              rb'|[\w.+-]+@[\w.-]+\.[a-z]{2,}\b',
+              re.IGNORECASE,
+          )
+
+          if site.is_symlink() or not site.is_dir():
+              raise SystemExit('site/ must be a real directory')
+
+          print('Pages artifact files (relative to site/):', flush=True)
+          for path in sorted(site.rglob('*')):
+              relative = path.relative_to(site)
+              name = path.name.lower()
+              if (name.startswith('.') or name in blocked_names
+                      or name.endswith(('~', '.tmp', '.bak', '.swp', '.log', '.pem', '.key', '.p12', '.pfx'))):
+                  raise SystemExit(f'Unexpected publish path: {str(relative)!r}')
+              if path.is_symlink() or not (path.is_dir() or path.is_file()):
+                  raise SystemExit(f'Links and special files are forbidden: {str(relative)!r}')
+              if path.is_file():
+                  if path.stat().st_nlink != 1:
+                      raise SystemExit(f'Hard links are forbidden: {str(relative)!r}')
+                  if sensitive_content.search(path.read_bytes()):
+                      raise SystemExit(f'Potential credential or email address in {str(relative)!r}')
+                  print(relative, flush=True)
+
+          if not index.is_file() or not index.read_bytes().strip():
+              raise SystemExit('site/index.html must exist and be nonempty')
+
+          class AssetReferences(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  attribute = 'href' if tag == 'link' else 'src'
+                  reference = attrs.get(attribute)
+                  if not reference:
+                      return
+                  url = urlsplit(reference)
+                  if url.scheme or url.netloc or not url.path:
+                      return
+                  asset = site / unquote(url.path)
+                  if not asset.resolve().is_relative_to(site.resolve()) or not asset.is_file():
+                      raise SystemExit(f'Missing or out-of-scope asset: {reference!r}')
+
+          AssetReferences().feed(index.read_text(encoding='utf-8'))
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

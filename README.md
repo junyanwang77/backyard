@@ -7,7 +7,7 @@
 - 正式域名为 `junyanwang77.com`，上线阶段将配置 `www.junyanwang77.com` 跳转到根域名。DNS 尚未配置。
 - 第一个正式作品是[每日 AI 要闻](https://junyanwang77.github.io/daily-ai-news/)，目前已有独立站点。
 - V0.2 本地开发完成，最终视觉评审通过，首版视觉设计已冻结。AGY 独立审计已完成，本轮指定问题的处理与验收见[路线图](docs/ROADMAP.md)。
-- 首次发布版本为 V0.2，采用公开 GitHub 仓库。上线第一阶段已获授权，范围为首次提交与推送。网站部署与域名配置进入后续阶段。
+- 首次发布版本为 V0.2，源码位于公开 GitHub 仓库。上线进展见[路线图](docs/ROADMAP.md)。
 
 ## 本地预览
 
@@ -18,6 +18,12 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
 
 如果 `8765` 已被占用，将命令和地址的端口一起改为 `8766`。
+
+## 发布网站
+
+默认项目地址为 [junyanwang77.github.io/backyard/](https://junyanwang77.github.io/backyard/)。更新 `site/` 后，按[质量标准](docs/QUALITY.md)本地预览和审查发布目录，再提交并推送到 `main`。[部署工作流](.github/workflows/deploy.yml)会自动检查并上传 `site/`。在 [Actions](https://github.com/junyanwang77/backyard/actions/workflows/deploy.yml) 打开对应提交的运行，确认部署成功，再复查线上页面和资源。
+
+手动发布当前版本时，在该工作流页面选择 **Run workflow**，分支选 `main`。回退时，用 `git revert` 为有问题的网站提交创建回退提交，或从最近通过线上验收的提交恢复 `site/` 并提交。预览后正常推送，再核对本次运行和线上内容。
 
 ## 添加作品
 
