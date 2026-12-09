@@ -16,8 +16,8 @@ FOOTNOTE = re.compile(r"^\[\^([\w-]+)\]: (.+)$")
 TABLE_RULE = re.compile(r":?-{3,}:?")
 
 
-def render(markdown, images):
-    headings, used_images, references, definitions = [], set(), {}, {}
+def render(markdown, image_markup):
+    headings, references, definitions = [], {}, {}
     output, paragraph = [], []
 
     def inline(source, allow_footnotes=True):
@@ -80,12 +80,7 @@ def render(markdown, images):
         elif match := IMAGE.fullmatch(line):
             flush()
             alt, filename = match.groups()
-            width, height = images[filename]
-            used_images.add(filename)
-            output.append(
-                f'<figure><img src="images/{filename}" alt="{escape(alt)}" '
-                f'width="{width}" height="{height}" loading="lazy" decoding="async"></figure>'
-            )
+            output.append(f"<figure>{image_markup(filename, alt)}</figure>")
         elif line.lstrip().startswith("!["):
             raise ValueError("图片须独占一行，并引用当前文章的 images/ 文件")
         elif match := LIST.fullmatch(line):
@@ -159,4 +154,4 @@ def render(markdown, images):
             output.append(f'<li id="fn-{key}" tabindex="-1">{inline(definitions[key], False)} {backs}</li>')
         output.append("</ol></section>")
 
-    return "\n".join(output), headings, used_images
+    return "\n".join(output), headings

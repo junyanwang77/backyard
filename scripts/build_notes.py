@@ -8,25 +8,11 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from notes_images import NoteImages
 from notes_markdown import render
 from site_page import site_page
 
 START, END = "<!-- notes:start -->", "<!-- notes:end -->"
-
-
-def read_image_assets(folder, site_images, images, used):
-    assets = {}
-    for filename in sorted(used):
-        dimensions = images[filename]
-        if len(dimensions) != 2 or any(type(size) is not int or size <= 0 for size in dimensions):
-            raise ValueError(f"图片尺寸无效：{filename}")
-        draft_image = folder / "images" / filename
-        image = draft_image if draft_image.is_file() else site_images / filename
-        if image.resolve() != (site_images / filename).resolve():
-            assets[f"images/{filename}"] = image.read_bytes()
-        elif not image.is_file():
-            raise ValueError(f"缺少图片：{image}")
-    return assets
 
 
 def load_notes(source, site):
@@ -46,10 +32,10 @@ def load_notes(source, site):
             url = urlsplit(meta["source_url"])
             if url.scheme != "https" or not url.hostname:
                 raise ValueError(f"{slug} 的原文出处须为 HTTPS 地址")
-        images = meta.get("images", {})
-        body, headings, used = render((path.parent / "article.md").read_text(encoding="utf-8"), images)
-        assets = read_image_assets(path.parent, site / "notes" / slug / "images", images, used)
-        notes.append(dict(meta, slug=slug, body=body, headings=headings, assets=assets))
+        images = NoteImages(path.parent / "images", site / "notes" / slug / "images",
+                            meta.get("images", {}), meta.get("image_loading", "lazy"))
+        body, headings = render((path.parent / "article.md").read_text(encoding="utf-8"), images.markup)
+        notes.append(dict(meta, slug=slug, body=body, headings=headings, assets=images.assets))
     if not notes:
         raise ValueError(f"未找到手记：{source}")
     return sorted(notes, key=lambda note: (note["date"], note["slug"]), reverse=True)

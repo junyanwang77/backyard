@@ -42,7 +42,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 
 ## 添加成长手记
 
-手记用 Python 3.10+ 标准库生成，访客直接读取静态 HTML。获准公开的文章稿放在 `content/notes/<文章短名>/`，包含 `article.md` 和 `note.json`。目录名使用小写英文字母、数字和连字符，并成为阅读页地址。获准公开的图片放在 `site/notes/<文章短名>/images/`。元数据示例：
+手记用 Python 3.10+ 标准库生成，照片派生使用本机 `cwebp`，访客直接读取静态 HTML。获准公开的文章稿放在 `content/notes/<文章短名>/`，包含 `article.md` 和 `note.json`。目录名使用小写英文字母、数字和连字符，并成为阅读页地址。获准公开的图片放在 `site/notes/<文章短名>/images/`。元数据示例：
 
 ```json
 {
@@ -72,6 +72,13 @@ python3 -B scripts/build_notes.py --source content/notes --site site
 ```
 
 审查生成的静态文件与图片。如果删除或改名，审查时同时移除旧稿对应的输出目录。部署工作流直接使用生成后的文件。
+
+
+### 手记照片
+
+保留获准公开的原图，在元数据的 `images` 中填写原始宽高，并在 Markdown 中引用原图文件名。构建机需要本地的 `cwebp`。生成器为 JPEG、PNG 按需生成 640px 和 1080px WebP，小图保留原始宽度。派生文件位于各篇 `images/optimized/`，保留 ICC 色彩配置，原图也作为浏览器回退。访客和 Pages 直接使用生成的静态产物。
+
+默认按需加载照片。《2025年终总结》经弱网对照后使用 `"image_loading": "first-eager"`，首图提前请求，其余照片按需加载。确有需要且测试通过的精简图文可选 `"image_loading": "eager"`。提前加载的图片使用低请求优先级。生成后审查原图、派生图和生成页面。移除或改名照片时，同步审查旧图及对应派生目录。
 
 ## 维护小院近况
 
