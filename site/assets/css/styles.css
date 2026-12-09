@@ -369,6 +369,24 @@ h1 {
     width: var(--garden-art-width);
     max-width: none;
   }
+
+  .theme-news .work-copy {
+    --news-copy-offset: 8px;
+    --news-link-spacing: 8px;
+    /* Keep the artwork's grid row in place as the button margin grows. */
+    margin-block-end: calc(-1 * var(--news-link-spacing));
+    translate: 0 var(--news-copy-offset);
+  }
+
+  .theme-news .work-link {
+    margin-block-start: var(--news-link-spacing);
+    translate: 0 calc(-1 * var(--news-copy-offset));
+  }
+
+  .theme-news .news-art {
+    translate: calc(-1 * var(--news-art-shift)) -11px;
+    scale: 1.125;
+  }
 }
 
 @media (max-width: 370px) {
