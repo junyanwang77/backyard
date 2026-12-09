@@ -6,13 +6,11 @@ from html import escape
 import json
 from pathlib import Path
 import re
-from string import Template
 from urllib.parse import urlsplit
 
 from notes_markdown import render
+from site_page import site_page
 
-ROOT = Path(__file__).resolve().parents[1]
-PAGE = Template((ROOT / "scripts/templates/notes.html").read_text(encoding="utf-8"))
 START, END = "<!-- notes:start -->", "<!-- notes:end -->"
 
 
@@ -58,13 +56,9 @@ def load_notes(source, site):
 
 
 def notes_page(title, description, main, root, article=False):
-    return PAGE.substitute(
-        title=escape(title),
-        description=escape(description),
-        main=main,
-        root=root,
-        current="" if article else ' aria-current="page"',
-        og_type="article" if article else "website",
+    return site_page(
+        title, description, main, root, "notes-page",
+        notes_current=not article, article=article,
     )
 
 

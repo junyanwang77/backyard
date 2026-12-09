@@ -631,3 +631,127 @@ h1 {
   border-block-start: 1px solid var(--line);
   font-size: 0.9em;
 }
+
+/* 小院近况 */
+.updates-home { margin-block-start: var(--gap); }
+
+.updates-page { padding-block: clamp(1.75rem, 4vw, 3.25rem) 1rem; }
+
+.updates-panel {
+  --card-bg: #f6f5ee;
+  --card-border: #d1d9ca;
+  --updates-accent: #55745a;
+  --updates-meta: #566e52;
+  --updates-line: #cbd5c8;
+}
+
+.updates-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-block-end: clamp(0.8rem, 2vw, 1.25rem);
+  border-block-end: 1px solid var(--updates-line);
+}
+
+.updates-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 720 clamp(1.35rem, 2.35vw, 1.75rem)/1.3 var(--sans);
+}
+
+.updates-sprout {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--updates-accent);
+}
+
+.updates-motto {
+  color: var(--updates-meta);
+  font-size: var(--text-small);
+}
+
+.updates-timeline {
+  list-style: none;
+  margin: clamp(1.1rem, 2.5vw, 1.6rem) 0 0;
+  padding: 0;
+}
+
+.updates-event {
+  position: relative;
+  padding: 0 0 clamp(1.05rem, 2vw, 1.45rem) clamp(1.65rem, 3vw, 2.35rem);
+}
+
+.updates-event:last-child { padding-block-end: 0; }
+
+.updates-event::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.22rem;
+  inset-inline-start: 0.12rem;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--updates-accent);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--updates-accent) 0 55%, transparent 57%);
+}
+
+.updates-event:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block: 1.55rem 0.22rem;
+  inset-inline-start: calc(0.62rem - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--updates-line);
+}
+
+.updates-meta {
+  color: var(--updates-meta);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.updates-event-title {
+  margin-block-start: 0.45rem;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.updates-summary {
+  margin-block-start: 0.12rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.updates-year {
+  margin-block-start: clamp(1.25rem, 2.8vw, 1.9rem);
+}
+
+.updates-year + .updates-year {
+  border-block-start: 1px solid var(--updates-line);
+  padding-block-start: 1.25rem;
+}
+
+.updates-year-title {
+  color: var(--garden);
+  font: 700 1.2rem/1.35 var(--serif);
+}
+
+.updates-year .updates-timeline { margin-block-start: 0.9rem; }
+
+.updates-footer {
+  margin-block-start: clamp(1.05rem, 2.5vw, 1.6rem);
+  padding-block-start: 0.4rem;
+  border-block-start: 1px solid var(--updates-line);
+}
+
+.updates-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+}

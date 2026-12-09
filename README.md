@@ -72,3 +72,15 @@ python3 -B scripts/build_notes.py --source content/notes --site site
 ```
 
 审查生成的静态文件与图片。如果删除或改名，审查时同时移除旧稿对应的输出目录。部署工作流直接使用生成后的文件。
+
+## 维护小院近况
+
+小院近况在 V0.4.3 上线，对应路线图功能 V0.3.4。正式归档位于 [小院近况](https://junyanwang77.com/updates/)。在 [content/updates.md](content/updates.md) 维护主人已确认的记录。每条以「## YYYY-MM-DD · 分类 · 标题」开头，下一段用一行写简短说明。日期也可填写「YYYY-MM」。分类使用「里程碑」「功能更新」「体验优化」「内容更新」「设计探索」「作品进展」之一。按日期倒序展示，同日条目沿用文件中的顺序。
+
+更新源文件后在仓库根目录运行以下命令，同步生成首页最近五条和 [/updates/](site/updates/index.html) 完整归档。
+
+```sh
+python3 -B scripts/build_updates.py --source content/updates.md --site site
+```
+
+提交前检查源文与两个生成页面的差异。待审近况留在 Git 忽略的本地预览目录，主人确认后进入公开内容源。
