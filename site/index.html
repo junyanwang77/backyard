@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/latest-issue.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要内容</a>
@@ -44,7 +45,10 @@
       <div class="bento-grid works-grid">
         <article class="card card--featured theme-news">
           <div class="work-copy">
-            <p class="status">持续更新</p>
+            <div class="work-meta">
+              <p class="status">持续更新</p>
+              <p class="latest-issue" hidden>最新一期 · <time></time></p>
+            </div>
             <h3 class="editorial-title">每日 AI 要闻</h3>
             <p class="work-description">从纷繁的信息中，寻找真正值得关注的变化。</p>
             <p class="work-features">每日精选 · 事实核查 · 原始信源</p>

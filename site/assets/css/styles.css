@@ -238,6 +238,26 @@ h1 {
 
 .status + .editorial-title { margin-block-start: 0.57em; }
 
+.work-meta {
+  position: relative;
+  container-type: inline-size;
+}
+
+.latest-issue {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+  color: #cbd9c2;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+@container (width < 13rem) {
+  .latest-issue { display: none; }
+}
+
 .card--featured .editorial-title {
   margin-block-start: 0.4em;
   font-size: clamp(1.85rem, 3.4vw, 2.75rem);
@@ -370,6 +390,10 @@ h1 {
   .card--featured {
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .work-meta {
+    /* Span the featured card's two columns, including their gap. */
+    width: calc(100% * 5 / 3 + var(--gap));
   }
   .news-art { width: min(100%, 12rem); }
 }
