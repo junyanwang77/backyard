@@ -4,7 +4,7 @@
 
 小院是一个长期经营的个人数字空间，用来收藏、展示和分享自己亲手创造、自己需要、自己喜爱的产品、工具、知识与作品。
 
-- 正式域名为 `junyanwang77.com`，上线阶段将配置 `www.junyanwang77.com` 跳转到根域名。DNS 尚未配置。
+- 正式地址为 [junyanwang77.com](https://junyanwang77.com/)，`www.junyanwang77.com` 跳转到根域名。
 - 第一个正式作品是[每日 AI 要闻](https://junyanwang77.github.io/daily-ai-news/)，目前已有独立站点。
 - V0.2 本地开发完成，最终视觉评审通过，首版视觉设计已冻结。AGY 独立审计已完成，本轮指定问题的处理与验收见[路线图](docs/ROADMAP.md)。
 - 首次发布版本为 V0.2，源码位于公开 GitHub 仓库。上线进展见[路线图](docs/ROADMAP.md)。
@@ -21,7 +21,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 
 ## 发布网站
 
-默认项目地址为 [junyanwang77.github.io/backyard/](https://junyanwang77.github.io/backyard/)。更新 `site/` 后，按[质量标准](docs/QUALITY.md)本地预览和审查发布目录，再提交并推送到 `main`。[部署工作流](.github/workflows/deploy.yml)会自动检查并上传 `site/`。在 [Actions](https://github.com/junyanwang77/backyard/actions/workflows/deploy.yml) 打开对应提交的运行，确认部署成功，再复查线上页面和资源。
+发布后通过[正式地址](https://junyanwang77.com/)验收，也可从[默认项目地址](https://junyanwang77.github.io/backyard/)访问。更新 `site/` 后，按[质量标准](docs/QUALITY.md)本地预览和审查发布目录，再提交并推送到 `main`。[部署工作流](.github/workflows/deploy.yml)会自动检查并上传 `site/`。在 [Actions](https://github.com/junyanwang77/backyard/actions/workflows/deploy.yml) 打开对应提交的运行，确认部署成功，再复查线上页面和资源。
 
 手动发布当前版本时，在该工作流页面选择 **Run workflow**，分支选 `main`。回退时，用 `git revert` 为有问题的网站提交创建回退提交，或从最近通过线上验收的提交恢复 `site/` 并提交。预览后正常推送，再核对本次运行和线上内容。
 
@@ -39,3 +39,36 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 | [路线图](docs/ROADMAP.md) | 各阶段的交付物、评审决定与完成条件 |
 | [质量](docs/QUALITY.md) | 可执行的验收标准与发布检查 |
 | [协作规范](AGENTS.md) | 人与 AI 在本仓库的长期工作约定 |
+
+## 添加成长手记
+
+手记用 Python 3.10+ 标准库生成，访客直接读取静态 HTML。获准公开的文章稿放在 `content/notes/<文章短名>/`，包含 `article.md` 和 `note.json`。目录名使用小写英文字母、数字和连字符，并成为阅读页地址。获准公开的图片放在 `site/notes/<文章短名>/images/`。元数据示例：
+
+```json
+{
+  "title": "手记标题",
+  "date": "2025-12",
+  "series": "年度回顾",
+  "description": "用于页面摘要的简短说明",
+  "images": { "cover.jpg": [1080, 720] }
+}
+```
+
+日期也可填写 `YYYY-MM-DD`。可选的 `source_url` 用 HTTPS 地址标注原文出处，`source_name` 指定链接名称。用 `##` 标记会进入目录的章节，`###` 标记子标题。图片以独占一行的 `![图片说明](images/cover.jpg)` 引用。支持段落、平级列表、引语、粗体、斜体、代码、HTTP(S) 链接、页内链接、管道表格和单段脚注。首页显示日期最新的三篇，索引按系列归组，阅读页提供同系列相邻篇入口。
+
+将待审稿放在已忽略的 `.local-tests/notes/` 中，待审图片放在各篇目录下的 `images/`。索引根据 `--source` 指定的文章集合生成。预览时，在仓库根目录运行：
+
+```sh
+mkdir -p .local-tests/preview
+cp -R site/. .local-tests/preview/
+python3 -B scripts/build_notes.py --source .local-tests/notes --site .local-tests/preview
+python3 -m http.server 8765 --bind 127.0.0.1 --directory .local-tests/preview
+```
+
+使用 [本地手记预览](http://127.0.0.1:8765/notes/) 检查页面。在新目录生成可获得干净的预览副本。获准公开后，将文章和图片移入上述正式目录，生成完整的静态站点：
+
+```sh
+python3 -B scripts/build_notes.py --source content/notes --site site
+```
+
+审查生成的静态文件与图片。如果删除或改名，审查时同时移除旧稿对应的输出目录。部署工作流直接使用生成后的文件。

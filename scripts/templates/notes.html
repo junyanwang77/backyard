@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · 小院</title>
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#F7F6F0">
+  <meta property="og:type" content="$og_type">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="小院">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${root}assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="site-header page-width">
+    <a class="site-name" href="$root">
+      <img src="${root}favicon.svg" alt="" width="36" height="36">
+      小院
+    </a>
+    <nav aria-label="主导航">
+      <a href="${root}#works">作品</a>
+      <a href="${root}notes/"$current>手记</a>
+      <a href="${root}#about">关于</a>
+    </nav>
+  </header>
+
+  <main class="page-width notes-page" id="main" tabindex="-1">
+$main
+  </main>
+
+  <footer class="site-footer page-width">
+    <p>© 2026 小院 · 慢慢生长</p>
+    <a href="https://github.com/junyanwang77">GitHub<span class="visually-hidden"> 主页</span></a>
+  </footer>
+</body>
+</html>

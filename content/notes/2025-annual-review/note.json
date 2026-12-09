@@ -1,0 +1,30 @@
+{
+  "title": "2025年终总结",
+  "date": "2025-12",
+  "series": "年度回顾",
+  "description": "2025年一晃而过，复盘一下这一年的时间开销。",
+  "images": {
+    "books.jpg": [
+      1080,
+      986
+    ],
+    "changsha.jpg": [
+      1080,
+      1440
+    ],
+    "terracotta-warriors.jpg": [
+      1080,
+      809
+    ],
+    "lanzhou.jpg": [
+      1080,
+      1440
+    ],
+    "lighthouse.jpg": [
+      1080,
+      1440
+    ]
+  },
+  "source_url": "https://mp.weixin.qq.com/s/4WXAwH4YmJgcY2csLks_kQ",
+  "source_name": "微信公众号原文"
+}
