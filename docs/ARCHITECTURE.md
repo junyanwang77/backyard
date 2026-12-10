@@ -37,20 +37,44 @@ V0.2 本地开发、最终视觉评审及 AGY 独立审计已完成。首版视�
 
 迁移托管时，保留公开 URL 和路径，在新环境预览并检查链接与 HTTPS，然后切换 DNS。已有 URL 若必须调整，优先保留原路径或安排跳转。上线前记录可恢复的站点版本和 DNS 变更前的记录，以便回退。验收项目见[质量标准](QUALITY.md)。
 
-## 日报候选方案的共同基线
+## V0.3.1 日报独立子域名
 
-两项方案可独立实施，依各自范围另行授权。日报仓库负责生成、复核和发布，小院通过公开链接接入。日报公开发布脚本保留首页、最新一期别名、往期列表及按年月归档的逐期页面。2026-12-08 单一网络的公开 HTTPS 检查中，日报现有入口、最新页、往期列表与两期带查询参数的归档返回 200，现有地址的 `latest.json` 返回 404，候选子域名未完成 TLS 握手。日报后台的 Pages 发布来源、账号验证状态和权威 DNS 记录仍待实施前确认。[日报公开仓库](https://github.com/junyanwang77/daily-ai-news) · [公开发布脚本](https://github.com/junyanwang77/daily-ai-news/blob/main/publish.sh)
+2026-12-10，主人验收迁移准备，锁定 [日报新址](https://news.junyanwang77.com/) 和分阶段切换方案。日报继续使用现有 GitHub Pages，小院继续使用 `https://junyanwang77.com/`。目标状态仍待实施。计划从 2026-12-11 的真实出刊取得旧址首份七文件验收回执后开始切换。回执未通过时，维持 [日报旧址](https://junyanwang77.github.io/daily-ai-news/) 和现有入口。
 
-## 候选方案一：每日 AI 要闻独立子域名
+### 依赖调查
 
-推荐在日报项目自己的 GitHub Pages 仓库设置绑定 `news.junyanwang77.com`。实施前记录两站线上版本、Pages 设置、现有 DNS 记录及 TTL，核对历史链接样本。确认账户已验证适用域名，必要时按 GitHub 提示加验证 TXT。先在日报仓库配置 Pages 域名，再在 DNS 增加精确的 `news` CNAME，目标为 `junyanwang77.github.io`，DNS 目标只写主机名。检查同名记录冲突，保持根域与 `www` 的现有配置，避免泛域名解析。证书签发后开启强制 HTTPS，若已有 CAA 记录则检查签发授权。[域名验证](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) · [子域名和 HTTPS 配置](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-a-subdomain) · [CAA 排查](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages#https-errors)
-
-| 项目 | 建议、风险与验收 |
+| 对象 | 2026-12-10 基线与迁移影响 |
 | --- | --- |
-| 旧链接兼容 | 依托 Pages 项目地址的跳转，实测旧首页、`archive.html`、最新别名、不同月份的归档和静态资源。候选映射将 `/daily-ai-news/` 前缀转换为新域根路径，其余路径、查询参数与页面内锚点须可用。核对最终 200、同一期内容、无循环和无错误跳到首页。小院默认项目地址的跳转只提供先例，旧域名跳转由平台控制。 |
-| 日报生成与发布 | 保持现有生成、复核和归档责任。只读盘点发布脚本、模板、任务配置与已生成链接，找出硬编码旧主机名、`/daily-ai-news/` 前缀、canonical 和分享地址。优先维持相对路径，必要时集中设置公开基址。若按分支发布，保留 Pages 写入发布分支的 `CNAME` 文件，发布端同步配置提交。若使用自定义 Actions，按仓库 Pages 设置绑定域名。 |
-| 上线验收 | 用多个解析环境验证 DNS、证书、HTTP 到 HTTPS、资源无混合内容及上述旧地址兼容。检查小院根域、`www` 和首页日报入口。观察下一期按正常流程发布，核对首页、最新别名和可分享的归档指向同一期。待新地址和旧链接验收通过，再更新小院入口和适用的分享元数据。 |
-| 回退 | 若跳转、证书或正常出刊失败，暂停更新小院链接。按记录先撤回或恢复 `news` 的 DNS，待旧解析缓存消退后移除日报 Pages 域名绑定，保持域名归属验证。确认日报旧入口、深链接和下一期发布恢复后，将已更新的小院入口恢复至旧地址。若新域名已对外传播，评估保留可控的路径级跳转，记录 DNS 与 301 缓存可能延迟恢复。 |
+| 日报公开仓库 `8e5adf3` | Pages 从 `main` 根目录分支发布，已强制 HTTPS，自定义域名和根 `CNAME` 尚未设置。首页、手机页、往期索引和归档使用相对链接，`latest.json` 的 `path` 相对于 JSON 所在目录。公开 README 的阅读和归档链接需切换。未发现 RSS、canonical 或 `og:url`，本次维持现有内容和分享方式。 |
+| 小院 `86fe4be` | Actions 发布 `site/`。`site/index.html` 的阅读入口和 `site/assets/js/latest-issue.js` 的日期请求使用日报旧址。当前脚本拒绝重定向并校验响应 URL，旧 JSON 一旦开始跳转，旧脚本会隐藏日期。两站保持独立部署，卡片布局、样式和插图沿用 V0.4.4。 |
+| 独立发布工具与生产入口 | 正常稿和人工恢复稿共用七文件正式发布入口，工具版本以日报权威发布手册为准。获准版本已支持 `--pages-base https://news.junyanwang77.com/`，可校验 Pages 源、根 `CNAME`、HTTPS、精确跳转、CORS 与线上哈希。生产入口仍只生成隔离草稿，旧调度继续停用。51 个生产冻结文件全部通过哈希复核。 |
+
+隔离检查覆盖 333 个公开内容文件，其中 328 个为历史归档。分别按旧站 `/daily-ai-news/` 和新站根路径解析，165 个站内引用均命中原文件，其中 162 个带查询参数。Chrome 在 1440、390 和 320 像素视口验证日期直连前后的卡片位置与尺寸一致。两种证据来源的新域验收已通过工具模拟。新域证书、GitHub 实际跳转和线上 CORS 留待正式切换验证。[日报基线](https://github.com/junyanwang77/daily-ai-news/commit/8e5adf3696c3f03a11e5e8b6ff9de92583ae8f71)
+
+### DNS 与 Pages
+
+调查时 `news` 在两个公网解析器均返回 `NXDOMAIN`。权威服务器为 `dns1.hichina.com` 和 `dns2.hichina.com`。根域指向 GitHub Pages，`www` 指向 `junyanwang77.github.io`，根域未查到 CAA。GitHub Pages API 显示根域已验证，验证 TXT 存在。根域验证覆盖同一账户的一级子域，切换前在 GitHub 账号 Settings → Pages 复核状态并保留现有验证 TXT。实施前重新记录现有解析、TTL、两站 Pages 设置和线上提交。[GitHub 域名验证](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)
+
+先在日报公开仓库 Settings → Pages 的 Custom domain 保存 `news.junyanwang77.com`，保留 `main` 根目录发布。GitHub 分支发布会在源分支根目录写入 `CNAME`，值为 `news.junyanwang77.com`。核对该文件与单独的配置提交，之后的七文件出刊沿用这一基线。小院使用的自定义 Actions 发布由仓库设置管理域名，Actions 忽略仓库中的 `CNAME`。[GitHub 子域名配置](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-a-subdomain)
+
+主人随后在阿里云「云解析 DNS → 公网权威解析 → `junyanwang77.com` → 解析设置」添加以下记录。检查 `news` 同名记录是否冲突，保留 `@`、`www` 和验证 TXT，避免通配符解析。解析通过且证书签发后启用 Enforce HTTPS。[阿里云添加记录](https://help.aliyun.com/zh/dns/pubz-add-parsing-record) · [GitHub HTTPS 排查](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages#https-errors)
+
+| 记录类型 | 主机记录 | 解析请求来源 | 记录值 | TTL |
+| --- | --- | --- | --- | --- |
+| CNAME | `news` | 默认 | `junyanwang77.github.io` | 600 秒 |
+
+### 分阶段切换
+
+1. 取得旧址首份真实 `published_verified` 七文件回执，核对工具版本、批准清单、日报提交和对应 Pages 运行。已经推送待复验的期次先用原回执完成 `--verify-only`。在两期之间切换，避免 `CNAME` 配置提交改变仍在验证的出刊基线。
+2. 先上线小院双地址过渡脚本，阅读入口继续使用旧址。日期请求限时直连两个固定的 HTTPS `latest.json` 地址，分别保留 `redirect: 'error'`、响应 URL、媒体类型、体积、期次和相对归档路径校验，并沿用无凭据请求。任一地址提供有效数据即可显示日期，两边均失败时隐藏日期，阅读入口仍可使用。为脚本更新缓存版本，并给旧页面和脚本缓存留出收敛时间。配置生效与新证书可用之间可能出现两端暂时均不可读的窗口。
+3. 按上节顺序配置日报 Pages 和阿里云解析。校验配置提交的 Pages 部署成功，再按[线上验收](QUALITY.md#v031-日报子域名线上验收)验证新旧站点。旧地址由 GitHub Pages 负责跳转，例如 `/daily-ai-news/archive/…?t=…` 应跳到新域的 `/archive/…?t=…`。保留历史正文、归档文件和相对链接。
+4. 线上验收通过后，将小院阅读入口和日期请求切至新址，更新日报公开 README、小院 README 的作品入口，以及日报权威发布手册。后续七文件出刊各步骤使用同一获准工具与 `--pages-base https://news.junyanwang77.com/`。迁移前已准备、尚未推送的交付包，须以实时基线重新生成、批准并预检。`CNAME` 作为站点配置留在基线中。
+
+### 安全回退
+
+证书、旧深链接、CORS 或七文件哈希任一项失败时，暂停推广新址和新一期正式出刊。小院保留或恢复指向旧址的阅读入口与双地址过渡脚本。先撤销新增的 `news` CNAME，确认 DNS 缓存收敛后移除日报 Pages 自定义域，核对 `main` 根目录的日报 `CNAME` 已移除。保留根域验证 TXT、根域与 `www` 的既有配置，以及已经上线的正文、归档和元数据。
+
+复验旧址 HTTPS、深链接、日期显示和七文件哈希后，按当前 `main` 基线恢复工具的默认旧基址，重新批准及预检待发布的包。DNS 和已缓存的 301 可能延迟恢复。此前已分享的新域链接会受回退影响，恢复过程以旧址实测为准。
 
 ## V0.3.2 日报最新一期
 
