@@ -5,7 +5,7 @@
 小院是一个长期经营的个人数字空间，用来收藏、展示和分享自己亲手创造、自己需要、自己喜爱的产品、工具、知识与作品。
 
 - 正式地址为 [junyanwang77.com](https://junyanwang77.com/)，`www.junyanwang77.com` 跳转到根域名。
-- 第一个正式作品是[每日 AI 要闻](https://junyanwang77.github.io/daily-ai-news/)，目前已有独立站点。
+- 第一个正式作品是[每日 AI 要闻](https://news.junyanwang77.com/)，目前已有独立站点。
 - V0.2 本地开发完成，最终视觉评审通过，首版视觉设计已冻结。AGY 独立审计已完成，本轮指定问题的处理与验收见[路线图](docs/ROADMAP.md)。
 - 首次发布版本为 V0.2，源码位于公开 GitHub 仓库。上线进展见[路线图](docs/ROADMAP.md)。
 
