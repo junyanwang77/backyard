@@ -1,10 +1,13 @@
 const issueLabel = document.querySelector('.latest-issue');
-const issueEndpoint = 'https://junyanwang77.github.io/daily-ai-news/latest.json';
+const issueEndpoints = [
+  'https://junyanwang77.github.io/daily-ai-news/latest.json',
+  'https://news.junyanwang77.com/latest.json',
+];
 const dayInMilliseconds = 24 * 60 * 60 * 1000;
 const beijingOffsetInMilliseconds = 8 * 60 * 60 * 1000;
 
-async function readIssue(response) {
-  if (response.status !== 200 || response.url !== issueEndpoint ||
+async function readIssue(response, endpoint) {
+  if (response.status !== 200 || response.url !== endpoint ||
       response.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     return;
   }
@@ -46,19 +49,21 @@ function isRecentIssue(issue) {
 async function showLatestIssue() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 2000);
+  let displayedDate = '';
   try {
-    const response = await fetch(issueEndpoint, {
-      credentials: 'omit', redirect: 'error', signal: controller.signal,
-    });
-    const issue = await readIssue(response);
-    if (controller.signal.aborted || !isRecentIssue(issue)) return;
+    await Promise.allSettled(issueEndpoints.map(async (endpoint) => {
+      const response = await fetch(endpoint, {
+        credentials: 'omit', redirect: 'error', signal: controller.signal,
+      });
+      const issue = await readIssue(response, endpoint);
+      if (controller.signal.aborted || !isRecentIssue(issue) || issue.date <= displayedDate) return;
 
-    const time = issueLabel.querySelector('time');
-    time.dateTime = issue.date;
-    time.textContent = issue.date.replaceAll('-', '.');
-    issueLabel.hidden = false;
-  } catch {
-    // The native reading link remains available when metadata cannot be read.
+      displayedDate = issue.date;
+      const time = issueLabel.querySelector('time');
+      time.dateTime = issue.date;
+      time.textContent = issue.date.replaceAll('-', '.');
+      issueLabel.hidden = false;
+    }));
   } finally {
     clearTimeout(timeout);
   }
