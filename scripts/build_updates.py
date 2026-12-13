@@ -87,7 +87,10 @@ def generate(source, site):
       </div>
     </div>'''
     )
-    archive_html = site_page("小院近况", "按年份回看小院的作品、手记和日常变化。", archive, "../", "updates-page")
+    archive_html = site_page(
+        "小院近况", "按年份回看小院的作品、手记和日常变化。",
+        archive, "../", "updates-page", page_path="/updates/",
+    )
     archive_path = site / "updates/index.html"
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(archive_html, encoding="utf-8")

@@ -91,3 +91,9 @@ python3 -B scripts/build_updates.py --source content/updates.md --site site
 ```
 
 提交前检查源文与两个生成页面的差异。待审近况留在 Git 忽略的本地预览目录，主人确认后进入公开内容源。
+
+## 维护网页分享信息
+
+小院首页的分享字段维护在 `site/index.html` 的 `<head>` 中，两套生成器更新首页正文中的标记区。手记索引、文章和近况归档的分享字段由 [共用模板](scripts/templates/page.html) 输出。各页的 `og:url` 和 canonical 使用自己的正式地址，文章路径由短名生成。页面共用 [植物封面](site/assets/images/share-garden.png)，更换封面时同步核对首页和共用模板的图片地址及尺寸。
+
+上线后从手机微信的网页右上角菜单向文件传输助手转发，记录实际消息样式并核对打开地址。微信内的卡片显示以客户端实测为准。

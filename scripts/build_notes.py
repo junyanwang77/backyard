@@ -41,10 +41,10 @@ def load_notes(source, site):
     return sorted(notes, key=lambda note: (note["date"], note["slug"]), reverse=True)
 
 
-def notes_page(title, description, main, root, article=False):
+def notes_page(title, description, main, root, *, page_path, article=False):
     return site_page(
         title, description, main, root, "notes-page",
-        notes_current=not article, article=article,
+        page_path=page_path, notes_current=not article, article=article,
     )
 
 
@@ -106,7 +106,10 @@ def article_page(note, series_number, older, newer):
       </article>
       {aside}
     </div>'''
-    return notes_page(note["title"], note["description"], main, "../../", article=True)
+    return notes_page(
+        note["title"], note["description"], main, "../../",
+        page_path=f'/notes/{note["slug"]}/', article=True,
+    )
 
 
 def generate(source, site):
@@ -130,7 +133,9 @@ def generate(source, site):
     main = '''    <div class="notes-width notes-index">
       <h1 class="notes-heading">成长手记</h1>
 ''' + "\n".join(sections) + "\n    </div>"
-    files["notes/index.html"] = notes_page("成长手记", "小院的成长手记与系列文章。", main, "../")
+    files["notes/index.html"] = notes_page(
+        "成长手记", "小院的成长手记与系列文章。", main, "../", page_path="/notes/",
+    )
 
     home = (site / "index.html").read_text(encoding="utf-8")
     if home.count(START) != 1 or home.count(END) != 1 or home.index(START) > home.index(END):
