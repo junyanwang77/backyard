@@ -82,6 +82,8 @@ python3 -B scripts/build_notes.py --source content/notes --site site
 
 ## 维护小院近况
 
+近况以读者可感知的价值为收录依据。工程变更与内部管理能力留在项目记录中。 [近况收录原则](docs/DESIGN.md#小院近况的内容取舍)
+
 小院近况在 V0.4.3 上线，对应路线图功能 V0.3.4。正式归档位于 [小院近况](https://junyanwang77.com/updates/)。在 [content/updates.md](content/updates.md) 维护主人已确认的记录。每条以「## YYYY-MM-DD · 分类 · 标题」开头，下一段用一行写简短说明。日期也可填写「YYYY-MM」。分类使用「里程碑」「功能更新」「体验优化」「内容更新」「设计探索」「作品进展」之一。按日期倒序展示，同日条目沿用文件中的顺序。
 
 更新源文件后在仓库根目录运行以下命令，同步生成首页最近五条和 [/updates/](site/updates/index.html) 完整归档。
@@ -97,3 +99,13 @@ python3 -B scripts/build_updates.py --source content/updates.md --site site
 小院首页的分享字段维护在 `site/index.html` 的 `<head>` 中，两套生成器更新首页正文中的标记区。手记索引、文章和近况归档的分享字段由 [共用模板](scripts/templates/page.html) 输出。各页的 `og:url` 和 canonical 使用自己的正式地址，文章路径由短名生成。页面共用 [植物封面](site/assets/images/share-garden.png)，更换封面时同步核对首页和共用模板的图片地址及尺寸。
 
 上线后从手机微信的网页右上角菜单向文件传输助手转发，记录实际消息样式并核对打开地址。微信内的卡片显示以客户端实测为准。
+
+## 维护小院访问统计
+
+首页和共用页面模板在正文末尾加载同一个 [统计入口](site/assets/js/analytics.js)。成长手记和近况沿用现有生成命令。统计入口仅在 `https://junyanwang77.com` 加载 Cloudflare 脚本，通常的本地预览和 GitHub 默认项目网址不会上报。更换站点标识时在此文件修改 `siteToken`，核对 Cloudflare 后台所选站点与正式根域。片段里的 site token 是公开采集标识，后台凭据留在 Cloudflare 账号。
+
+[访问统计与隐私](site/privacy/index.html) 独立于统计采集，现有页面以 `rel="privacy-policy"` 标注其地址。上线后从正式域用手机浏览器和微信实测，记录脚本加载、上报与后台显示。
+
+主人登录 [Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics)，选择 `junyanwang77.com`，试运行时将区间设为发布当天至今。用 Page views、Visits 和 Path 看访问趋势及热门页面，用 Referer 和 Device type 查看来源和设备，用 Core Web Vitals 观察性能。来访次数按进入页面的来源计算，不能当作去重人数。试运行的检查项见 [Phase B 验收报告](docs/ANALYTICS_PHASE_B.md)。
+
+如需停止采集，将 `siteToken` 设为空字符串并按授权发布。缓存仍可能短时使用旧文件。需要彻底撤下时，在首页和共用模板移除统计脚本引用，重生成手记和近况，再核对正式域没有 Cloudflare 脚本加载或统计请求。停止采集后同步更新公开隐私说明。若需要立即在服务端停止接收，可由主人在 Cloudflare 后台核对并移除对应 Web Analytics 站点。

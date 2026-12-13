@@ -37,6 +37,12 @@ V0.2 本地开发、最终视觉评审及 AGY 独立审计已完成。首版视�
 
 迁移托管时，保留公开 URL 和路径，在新环境预览并检查链接与 HTTPS，然后切换 DNS。已有 URL 若必须调整，优先保留原路径或安排跳转。上线前记录可恢复的站点版本和 DNS 变更前的记录，以便回退。验收项目见[质量标准](QUALITY.md)。
 
+## V0.5.0 小院轻量访问统计
+
+Phase B 通过静态 HTML 与共用异步模块手动接入 Cloudflare Web Analytics。正式 HTTPS 根域上的首页、手记和近况加载本地统计入口，由浏览器向 Cloudflare 请求官方脚本并上报。站点源文件与发布托管继续沿用 GitHub Pages。统计结果由主人在 Cloudflare 后台查看。代码中的 site token 是公开站点标识。页面渲染和原有功能独立运行，维护与停用见 [README](../README.md#维护小院访问统计)。
+
+正式部署完成后进入七天试运行。真实采集、后台归属和手机微信表现以试运行证据验收。日报统计接入属于 Phase C，需另行授权。 [Phase A 评审](ANALYTICS_PHASE_A.md) · [Phase B 验收](ANALYTICS_PHASE_B.md)
+
 ## V0.3.1 日报独立子域名
 
 2026-12-11，旧址首份真实七文件出刊及新域迁移验收通过，最终切换随 V0.4.5 发布。日报正式地址为 [news.junyanwang77.com](https://news.junyanwang77.com/)，小院和日报继续独立部署。旧项目地址由 GitHub Pages 跳转至新域 HTTPS，保留深链接及查询参数。新域名下首次真实七文件出刊待下一期验收。以下保留迁移调查、执行顺序与回退方案。
