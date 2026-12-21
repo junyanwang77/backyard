@@ -454,7 +454,25 @@ h1 {
   .works-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .reading-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .card--featured { grid-column: span 2; }
-  .works-grid > .card--featured:first-child { grid-row: span 2; }
+  .works-grid > .card--featured:first-child {
+    grid-row: span 2;
+    align-items: stretch;
+  }
+  .theme-news .work-copy {
+    display: flex;
+    flex-direction: column;
+  }
+  .theme-news .editorial-title {
+    margin-block-start: auto;
+    padding-block-start: 1.5rem;
+  }
+  .theme-news .work-link {
+    margin-block-start: auto;
+    align-self: flex-start;
+  }
+  .theme-news .news-art {
+    align-self: center;
+  }
 }
 
 /* 成长手记 */
