@@ -300,6 +300,22 @@ h1 {
   translate: calc(-1 * var(--news-art-shift));
 }
 
+@media (max-width: 43.99rem) {
+  .theme-news {
+    position: relative;
+    padding-block-end: 1.5rem;
+  }
+  .theme-news .work-link {
+    margin-block-start: 1.75rem;
+  }
+  .theme-news .news-art {
+    position: absolute;
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.5rem;
+    translate: none;
+  }
+}
+
 .theme-kitchen {
   --card-bg: var(--oat);
   --card-border: #e0d6c2;
