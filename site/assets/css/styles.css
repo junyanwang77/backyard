@@ -466,7 +466,7 @@ h1 {
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
-  .work-meta {
+  .card--featured .work-meta {
     /* Span the featured card's two columns, including their gap. */
     width: calc(100% * 5 / 3 + var(--gap));
   }
