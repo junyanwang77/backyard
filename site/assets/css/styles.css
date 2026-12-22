@@ -245,6 +245,17 @@ h1 {
   container-type: inline-size;
 }
 
+.work-meta--inline {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.work-meta--inline + .editorial-title { margin-block-start: 0.57em; }
+
 .latest-issue {
   position: absolute;
   inset-block-start: 50%;
@@ -254,6 +265,13 @@ h1 {
   font-size: 0.875rem;
   line-height: 1.25;
   white-space: nowrap;
+}
+
+.latest-issue--inline {
+  position: static;
+  transform: none;
+  color: #466f71;
+  font-size: 0.85rem;
 }
 
 @container (width < 14rem) {
