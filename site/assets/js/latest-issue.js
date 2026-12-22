@@ -8,7 +8,7 @@ const feeds = {
     maxAgeDays: 2,
   },
   biomed: {
-    endpoint: 'https://junyanwang77.github.io/daily-biomed-news/latest.json',
+    endpoint: 'https://biomed.junyanwang77.com/latest.json',
     prefix: 'daily-biomed-briefing',
     maxAgeDays: 4,
   },
