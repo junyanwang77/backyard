@@ -19,9 +19,14 @@
         <h1 class="notes-heading">访问统计与隐私</h1>
       </header>
       <div class="note-prose">
-        <p>小院使用 Cloudflare Web Analytics 了解页面访问趋势、来源、设备类型和网页性能。统计范围为小院首页、成长手记和小院近况，汇总结果仅供站点维护者查看。</p>
-        <p>Cloudflare 的脚本会向其服务发送页面地址、浏览器提供的来源信息、单次页面加载标识及性能数据，例如首屏绘制时间。根据 Cloudflare 的说明，脚本不使用 Cookie 或浏览器本地存储。Cloudflare 在接收请求时会收到源 IP，并在接入数据中心丢弃。数据可能在访问发生地以外的地区处理。</p>
-        <p>浏览器可以拦截统计请求，网页正文、照片和链接仍可正常使用。</p>
+        <p>本页面说明小院及其独立出版物的访问统计方式。以下三个站点各自使用独立的 Cloudflare Web Analytics 站点标识，数据彼此隔离，汇总结果仅供站点维护者了解访问趋势、来源、设备类型和网页性能，不用于广告或跨站追踪：</p>
+        <ul>
+          <li>小院（<code>junyanwang77.com</code>）：涵盖首页、成长手记和小院近况。</li>
+          <li>每日 AI 要闻（<code>news.junyanwang77.com</code>）：涵盖封面页、往期归档索引及后续自动出刊的阅读页。</li>
+          <li>每日新药与医学进展（<code>biomed.junyanwang77.com</code>）：涵盖封面页、往期归档索引及后续自动出刊的阅读页。</li>
+        </ul>
+        <p>Cloudflare 的统计脚本仅在对应正式 HTTPS 域名下运行，会向其服务发送页面地址、浏览器提供的来源信息、单次页面加载标识及性能数据（例如首屏绘制时间）。根据 Cloudflare 的说明，脚本不使用 Cookie 或浏览器本地存储。Cloudflare 在接收请求时会收到源 IP，并在接入数据中心丢弃。数据可能在访问发生地以外的地区处理。</p>
+        <p>浏览器或隐私插件可以随时拦截统计请求，三个站点的网页正文、图片、归档和链接均可正常阅读与使用。</p>
         <p><a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/">Cloudflare 的数据采集说明</a></p>
       </div>
     </article>
