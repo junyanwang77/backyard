@@ -59,7 +59,7 @@ async function showLatestIssue(issueLabel, feed) {
   const timeout = setTimeout(() => controller.abort(), 2500);
   try {
     const response = await fetch(feed.endpoint, {
-      credentials: 'omit', redirect: 'error', signal: controller.signal,
+      cache: 'no-cache', credentials: 'omit', redirect: 'error', signal: controller.signal,
     });
     const issue = await readIssue(response, feed.endpoint);
     if (controller.signal.aborted || !isRecentIssue(issue, feed)) return;
