@@ -1,0 +1,49 @@
+{
+  "title": "2026年终总结",
+  "date": "2026-12",
+  "series": "年度回顾",
+  "description": "一年一晃就过去了，盘点 2026 年的读书、旅行、光影、睡前时间记录、小院与三件作品。",
+  "image_loading": "first-eager",
+  "images": {
+    "books.jpg": [
+      864,
+      965
+    ],
+    "quanzhou.jpg": [
+      1604,
+      718
+    ],
+    "zhuhai.jpg": [
+      1604,
+      718
+    ],
+    "guizhou.jpg": [
+      1604,
+      1320
+    ],
+    "beijing.jpg": [
+      1604,
+      1320
+    ],
+    "tv-list.png": [
+      578,
+      428
+    ],
+    "diary.jpg": [
+      1304,
+      854
+    ],
+    "recipes.jpg": [
+      1400,
+      936
+    ],
+    "backyard-news.jpg": [
+      1400,
+      936
+    ],
+    "fitness.jpg": [
+      1400,
+      936
+    ]
+  }
+}
